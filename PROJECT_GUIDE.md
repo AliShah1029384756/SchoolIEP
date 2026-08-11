@@ -1,55 +1,33 @@
 # SchoolIEP Project Guide
 
-**Project structure, guidelines, and best practices**
+**Project structure, architecture, development conventions, and maintenance notes**
 
 ---
 
 ## Project Overview
 
-SchoolIEP is an Individualized Education Plan management system for schools. It provides IEP creation, student enrollment, goal tracking, progress reporting, and parent communication.
+SchoolIEP is an Individualized Education Plan management system for schools. It provides student enrollment, IEP management, goal tracking, progress reporting, and parent coordination workflows.
 
----
-
-## Project Statistics
-
-| Metric | Value |
-|--------|-------|
-| Frontend Components | 4 |
-| Backend Routes | 5 |
-| API Endpoints | 31 |
-| MongoDB Models | 5 |
-| CSS Files | 4 |
-| Frontend LOC | 1,250+ |
-| Backend LOC | 800+ |
-| CSS LOC | 1,650+ |
+> **Portfolio / academic project:** This guide documents the current implementation. It should not be treated as evidence of production institutional compliance or certification.
 
 ---
 
 ## Folder Structure
 
-```
-AutiSmart-SchoolIEP/
+```text
+SchoolIEP/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── IEPDashboard.jsx (320 LOC)
-│   │   │   ├── StudentManagement.jsx (350 LOC)
-│   │   │   ├── IEPGoals.jsx (280 LOC)
-│   │   │   ├── ProgressReport.jsx (300 LOC)
-│   │   │   └── [layout components]
 │   │   ├── pages/
 │   │   ├── context/
 │   │   ├── styles/
-│   │   │   ├── IEPDashboard.css
-│   │   │   ├── StudentManagement.css
-│   │   │   ├── IEPGoals.css
-│   │   │   └── ProgressReport.css
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── public/
 │   ├── vite.config.js
 │   ├── package.json
-│   └── .env
+│   └── .env.example
 │
 ├── backend/
 │   ├── models/
@@ -68,14 +46,13 @@ AutiSmart-SchoolIEP/
 │   ├── app.js
 │   ├── server.js
 │   ├── package.json
-│   └── .env
+│   └── .env.example
 │
-└── Documentation/
-    ├── README.md
-    ├── SCHOOLIEP_PHASE1_REPORT.md
-    ├── SETUP_GUIDE.md
-    ├── PROJECT_GUIDE.md (this file)
-    └── ROADMAP.md
+├── MODULE_REUSE_MAP.md
+├── SCHOOLIEP_PHASE1_REPORT.md
+├── SETUP_GUIDE.md
+├── PROJECT_GUIDE.md
+└── README.md
 ```
 
 ---
@@ -83,371 +60,168 @@ AutiSmart-SchoolIEP/
 ## Technology Stack
 
 ### Frontend
-- **Framework**: React 18.2+
-- **Routing**: React Router v6
-- **State**: Context API
-- **Styling**: CSS3 with variables
-- **Build Tool**: Vite
+- **Framework:** React 18
+- **Routing:** React Router v6
+- **State:** Context API
+- **Styling:** CSS3
+- **Build Tool:** Vite
 
 ### Backend
-- **Runtime**: Node.js
-- **Framework**: Express.js
-- **Database**: MongoDB
-- **ODM**: Mongoose
-- **Auth**: JWT + RBAC
+- **Runtime:** Node.js
+- **Framework:** Express.js
+- **Database:** MongoDB
+- **ODM:** Mongoose
+- **Authentication:** JWT
 
-### Database
-- **Type**: NoSQL (MongoDB)
-- **Schemas**: 5 models (IEP, Goal, Student, Parent, ProgressReport)
-- **Indexes**: Performance-optimized
+### Important security note
+
+JWT authentication is implemented, but this project should not be described as having fully production-grade RBAC or institutional data-security compliance unless those controls are explicitly verified in the current implementation.
 
 ---
 
 ## Component Architecture
 
-### Frontend Layer
-```
-App.jsx (Router)
-  ├── LoginPage
-  ├── IEPDashboard
-  │   ├── Active IEPs list
-  │   ├── Upcoming meetings
-  │   └── Quick statistics
-  ├── StudentManagement
-  │   ├── Enrollment form
-  │   ├── Student list
-  │   ├── Edit/delete actions
-  │   └── Filtering
-  ├── IEPGoals
-  │   ├── Goal creation
-  │   ├── Category classification
-  │   ├── Target date setting
-  │   └── Objective tracking
-  ├── ProgressReport
-  │   ├── Report generation
-  │   ├── Period selection
-  │   ├── Goal progress
-  │   └── Export functionality
-  └── [admin/settings components]
-```
+```text
+React Application
+  ├── Authentication / routing
+  ├── IEP dashboard
+  ├── Student management
+  ├── IEP and goal management
+  └── Progress reporting
 
-### Backend Layer
-```
-Server (app.js)
-  ├── Auth Routes
-  ├── IEP Routes (/ieps)
-  │   ├── CRUD: Create, read, update, delete
-  │   ├── Filtering: By school, by student
-  │   └── Status: Draft, active, inactive, expired
-  ├── Student Routes (/students)
-  │   ├── CRUD: Enrollment management
-  │   ├── Grading: Grade tracking
-  │   └── Filtering: By school, by grade
-  ├── Goal Routes (/goals)
-  │   ├── CRUD: Goal management
-  │   ├── Progress: Update percentage
-  │   └── Status: Not started, on-track, at-risk, completed
-  ├── Parent Routes (/parents)
-  │   ├── CRUD: Parent management
-  │   ├── Consent: Tracking & dates
-  │   └── Linking: To students
-  └── Progress Routes (/progress)
-      ├── Reporting: Create reports
-      ├── Tracking: Goal progress
-      └── Summaries: Generate summaries
+Express API
+  ├── Authentication
+  ├── IEP routes
+  ├── Student routes
+  ├── Goal routes
+  ├── Parent routes
+  └── Progress routes
+
+MongoDB / Mongoose
+  ├── IEP
+  ├── Goal
+  ├── Student
+  ├── Parent
+  └── ProgressReport
 ```
 
 ---
 
-## API Endpoints Summary
+## API Modules
 
-### IEPs (7)
-- `GET /ieps` - List all
-- `POST /ieps` - Create
-- `GET /ieps/:id` - Get details
-- `PUT /ieps/:id` - Update
-- `DELETE /ieps/:id` - Delete
-- `GET /ieps/school/:schoolId` - Filter
-- `GET /ieps/student/:studentId` - Filter
+The backend is organized around five domain route groups:
 
-### Students (6)
-- `GET /students` - List all
-- `POST /students` - Enroll
-- `GET /students/:id` - Get profile
-- `PUT /students/:id` - Update
-- `DELETE /students/:id` - Remove
-- `GET /students/school/:schoolId` - Filter
+- **IEP** — IEP lifecycle and student-specific IEP workflows
+- **Students** — enrollment and student records
+- **Goals** — learning goals and progress values
+- **Parents** — parent records and student relationships
+- **Progress** — progress reports and summaries
 
-### Goals (6)
-- `GET /goals` - List all
-- `POST /goals` - Create
-- `GET /goals/:id` - Get details
-- `PUT /goals/:id` - Update
-- `DELETE /goals/:id` - Delete
-- `PATCH /goals/:id/progress` - Update progress
+Authentication middleware protects authenticated API requests.
 
-### Parents (6)
-- `GET /parents` - List all
-- `POST /parents` - Add parent
-- `GET /parents/:id` - Get details
-- `PUT /parents/:id` - Update
-- `DELETE /parents/:id` - Delete
-- `GET /parents/student/:studentId` - Filter
-
-### Progress (6)
-- `GET /progress/:iepId` - Get progress
-- `POST /progress` - Create report
-- `GET /progress/reports/:iepId` - All reports
-- `PUT /progress/goal/:goalId` - Update goal
-- `GET /progress/summary/:iepId` - Summary
-- `PATCH /progress/:id/progress` - Percentage
-
----
-
-## Database Schema
-
-### IEP
-```javascript
-{
-  studentId, grade, status, startDate, endDate,
-  nextMeeting, goals[], objectives[], annotations,
-  documents[], createdBy, timestamps
-}
-```
-
-### Goal
-```javascript
-{
-  iepId, description, category, status, targetDate,
-  objectives[], observations[], progressPercentage,
-  createdBy, timestamps
-}
-```
-
-### Student
-```javascript
-{
-  firstName, lastName, grade, studentId (unique),
-  dateOfBirth, schoolId, ieps[], parents[],
-  disabilities[], specialNeeds, notes, timestamps
-}
-```
-
-### Parent
-```javascript
-{
-  firstName, lastName, email, phone, relationship,
-  studentId, schoolId, consentGiven, consentDate,
-  communicationPreference, timestamps
-}
-```
-
-### ProgressReport
-```javascript
-{
-  iepId, period, goals[], notes,
-  createdBy, timestamps
-}
-```
+> When adding or changing authorization rules, verify both authentication and resource ownership/role permissions. Do not assume that a valid JWT alone provides fine-grained authorization.
 
 ---
 
 ## Development Conventions
 
-### File Naming
-- Components: PascalCase (StudentManagement.jsx)
-- Styles: Match component (StudentManagement.css)
-- Routes: camelCase (studentRoutes.js)
-- Models: PascalCase (Student.js)
+### File naming
+- React components: PascalCase
+- CSS files: match their component/page where practical
+- Routes: camelCase
+- Models: PascalCase
 
-### Code Organization
-- One component per file
-- Styles in separate CSS file
-- Reusable logic in utils/
-- Context for shared state
+### Code organization
+- Keep components focused.
+- Keep API routes separated by domain.
+- Put reusable state in Context when appropriate.
+- Keep environment-specific configuration out of source code.
 
-### Coding Standards
-- Use arrow functions
-- Use const/let
-- Add JSDoc comments
-- Keep components focused
-- Handle errors gracefully
+### Coding standards
+- Prefer `const`/`let` over `var`.
+- Handle API errors explicitly.
+- Validate user input at API boundaries.
+- Keep secrets in environment variables.
+- Avoid logging credentials, tokens, or sensitive records.
 
 ---
 
-## Component Development
+## API Integration Pattern
 
-### Creating New Component
+Authenticated frontend requests should send the JWT as a Bearer token:
+
 ```javascript
-// 1. Create component file
-export default function MyComponent({ prop1, prop2 }) {
-  const [state, setState] = useState(null);
-  
-  return (
-    <div className="my-component">
-      {/* JSX */}
-    </div>
-  );
-}
-
-// 2. Create matching CSS
-.my-component {
-  /* styles */
-}
-
-// 3. Import and use
-import MyComponent from './components/MyComponent';
-```
-
-### Component Checklist
-- [ ] Responsive design
-- [ ] Dark theme support
-- [ ] Accessibility (WCAG 2.1 AA)
-- [ ] Error handling
-- [ ] Loading states
-- [ ] Validation
-- [ ] Documentation
-
----
-
-## State Management
-
-### Global State (AuthContext)
-- Current user
-- Authentication status
-- User role
-- Token management
-
-### Local Component State
-- Form data
-- Loading states
-- Error messages
-- UI state (modals, dropdowns)
-
----
-
-## API Integration
-
-### Fetch Pattern
-```javascript
-const fetchStudents = async () => {
-  try {
-    setLoading(true);
-    const response = await fetch('/api/students', {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const data = await response.json();
-    setStudents(data.data);
-  } catch (error) {
-    setError(error.message);
-  } finally {
-    setLoading(false);
+const response = await fetch('/api/students', {
+  headers: {
+    Authorization: `Bearer ${token}`
   }
-};
+});
 ```
 
-### Error Handling
-```javascript
-if (error) return <ErrorMessage error={error} />;
-if (loading) return <LoadingSpinner />;
-if (!data) return <EmptyState />;
-```
+Frontend code should handle at least:
+
+- loading state
+- success state
+- empty state
+- API failure state
+- authentication failure
 
 ---
 
-## Testing & Validation
+## Testing Checklist
 
-### Manual Testing Checklist
-- [ ] All CRUD operations work
-- [ ] Filtering and searching works
-- [ ] Form validation works
-- [ ] Error messages display
-- [ ] Responsive on all devices
-- [ ] Dark theme works
-- [ ] Authentication enforced
+Before a meaningful release, manually verify:
 
-### Test Scenarios
-1. Create student and IEP
-2. Set goals for IEP
-3. Track progress
-4. Generate report
-5. Filter by student/school
-6. Verify parent access
-7. Check admin features
+- [ ] Authentication succeeds with valid credentials
+- [ ] Invalid/expired tokens are rejected
+- [ ] Student CRUD works
+- [ ] IEP CRUD works
+- [ ] Goal creation and progress updates work
+- [ ] Parent/student relationships work
+- [ ] Progress reports work
+- [ ] Forms validate input
+- [ ] API errors are surfaced clearly
+- [ ] Responsive layouts work on mobile
+- [ ] No secrets are committed
+- [ ] CORS configuration matches the intended frontend origin
+- [ ] Resource ownership and role permissions are verified where applicable
 
 ---
 
-## Performance Optimization
+## Security Practices
 
-### Frontend
-- Lazy loading components
-- Memoize expensive computations
-- Optimize re-renders
-- CSS minification
-- Image optimization
-
-### Backend
-- Database indexes on frequently queried fields
-- Pagination for large datasets
-- Query optimization
-- Caching strategies
-- Connection pooling
+- Keep `.env` files out of version control.
+- Use `.env.example` templates without real secrets.
+- Set a strong `JWT_SECRET` in the deployment environment.
+- Restrict CORS with `CORS_ORIGIN` rather than using a wildcard in production.
+- Protect MongoDB network access and credentials.
+- Do not log passwords, JWTs, or sensitive student information.
+- Treat this project as an academic/portfolio system unless production security and compliance have been independently validated.
 
 ---
 
-## Security Best Practices
+## AutiSmart Relationship
 
-### Authentication
-- JWT tokens with expiration
-- Role-based access control
-- Protected routes
-- Secure token storage
+SchoolIEP is a related application in the same autism/education problem space as the **AutiSmart FYP**. The repository's `MODULE_REUSE_MAP.md` documents selected concepts and patterns adapted from AutiSmart, while SchoolIEP adds school-specific functionality such as IEP lifecycle management, goals, parent coordination, and academic reporting.
 
-### Data Protection
-- Input validation
-- Output encoding
-- Encryption for sensitive data
-- Audit logging
-- Regular backups
+Do not describe the project as a completely independent system or claim a specific percentage of reused code/material without evidence.
 
 ---
 
-## Troubleshooting
+## Future Ideas
 
-| Issue | Solution |
-|-------|----------|
-| API not responding | Check backend running, verify CORS |
-| Auth fails | Check JWT_SECRET, verify token format |
-| Styles not applied | Check CSS import, verify selector |
-| Dark theme broken | Check data-theme attribute |
-| Database connection error | Check MongoDB running, verify URI |
+Potential future enhancements may include:
 
----
+- PDF export for IEP reports
+- email notifications
+- richer parent-facing workflows
+- advanced analytics
+- document management
+- additional reporting
+- stronger automated authorization/ownership tests
 
-## Future Enhancements
-
-### Phase 2
-- PDF export for IEPs
-- Email notifications
-- Parent portal
-- Advanced analytics
-
-### Phase 3
-- Mobile app
-- Document management
-- Video meetings
-- AI progress prediction
+These are future ideas, not necessarily current features.
 
 ---
 
-## Resources
-
-- [React Docs](https://react.dev)
-- [Express Guide](https://expressjs.com)
-- [MongoDB Docs](https://docs.mongodb.com)
-- [Mongoose Guide](https://mongoosejs.com)
-
----
-
-**Last Updated**: March 2026
-**Version**: 1.0.0
+**Documentation status:** Maintained alongside the current repository implementation.
