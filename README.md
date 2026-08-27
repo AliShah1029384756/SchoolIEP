@@ -6,39 +6,34 @@ SchoolIEP is a full-stack web application designed to organize **student records
 
 > **Portfolio / academic project:** SchoolIEP demonstrates full-stack software engineering and education-domain workflow design. It is not a certified educational, medical, or institutional records system.
 
-## 🚀 Quick Links
+## Quick Links
 
 - **Source Code:** https://github.com/AliShah1029384756/SchoolIEP
 - **Live Demo:** No public deployment currently listed; run locally using the setup below.
+- **Case Study:** https://alishah1029384756.github.io/AliShah1029384756/projects/schooliep.html
 
-## ✨ Key Features
+## Key Features
 
-- 📋 IEP lifecycle management from draft to active tracking
-- 👨‍🎓 Student profile and record management
-- 👪 Parent coordination and profile management
-- 🎯 Individual learning goal creation and progress tracking
-- 📊 Period-based progress reporting
-- 🔐 JWT authentication and protected workflows
-- 🧩 Domain-specific REST API modules
-- 📱 React-based dashboard and management interface
+- IEP lifecycle management from draft to active tracking
+- Student profile and record management
+- Parent coordination and profile management
+- Individual learning goal creation and progress tracking
+- Period-based progress reporting
+- JWT authentication and protected workflows
+- Domain-specific REST API modules
+- React-based dashboard and management interface
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Frontend
 
-- React
-- Vite
-- JavaScript
+- React · Vite · JavaScript
 
 ### Backend
 
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JWT authentication
+- Node.js · Express.js · MongoDB · Mongoose · JWT authentication
 
-## 🏗️ Architecture
+## Architecture
 
 ```text
 React + Vite Frontend
@@ -58,7 +53,7 @@ Node.js + Express Backend
 MongoDB + Mongoose
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 SchoolIEP/
@@ -73,7 +68,7 @@ SchoolIEP/
 └── README.md
 ```
 
-## ⚙️ Local Setup
+## Local Setup
 
 ### Prerequisites
 
@@ -103,11 +98,7 @@ Copy `.env.example` to `.env` and configure the values for your local environmen
 npm start
 ```
 
-Backend:
-
-```text
-http://localhost:5001
-```
+Backend: `http://localhost:5001`
 
 ### 4. Start the frontend
 
@@ -119,26 +110,22 @@ npm install
 npm run dev
 ```
 
-Frontend:
+Frontend: `http://localhost:5173`
 
-```text
-http://localhost:5173
-```
-
-## 🔐 Security
+## Security
 
 Environment files are excluded from version control through `.gitignore`, and a safe `.env.example` template is provided.
 
 For deployment, use strong secrets, restrict CORS origins, protect MongoDB network access, and avoid logging credentials or authentication tokens.
 
-## 📚 Documentation
+## Documentation
 
 Additional project documentation is available in the repository:
 
 - [`SCHOOLIEP_PHASE1_REPORT.md`](SCHOOLIEP_PHASE1_REPORT.md) — implementation report
 - [`SETUP_GUIDE.md`](SETUP_GUIDE.md) — setup and integration notes
 
-## 🎓 Learning Outcomes
+## Learning Outcomes
 
 SchoolIEP demonstrates practical experience with:
 
@@ -149,14 +136,10 @@ SchoolIEP demonstrates practical experience with:
 - Full-stack frontend/backend integration
 - Progress tracking and reporting workflows
 
-## ⚠️ Scope Note
+## Scope Note
 
 SchoolIEP is an academic/software engineering project. It should not be represented as a certified institutional IEP records platform or as evidence of compliance with any specific educational or privacy regulation.
 
-## 📌 Project Status
+## Project Status
 
 **Portfolio / academic project — source code available for review and local execution.**
-
----
-
-⭐ If you find the project useful, consider starring the repository.
