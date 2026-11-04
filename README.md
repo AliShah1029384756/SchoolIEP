@@ -6,6 +6,8 @@ SchoolIEP is a full-stack web application designed to organize **student records
 
 > **Portfolio / academic project:** SchoolIEP demonstrates full-stack software engineering and education-domain workflow design. It is not a certified educational, medical, or institutional records system.
 
+**Project maintainer:** [Syed Muhammad Ali Naqvi](https://github.com/AliShah1029384756), **FAST-NUCES BSCS graduate (2022–2026)**. SchoolIEP is part of my EdTech software portfolio. See the [SchoolIEP case study](https://alishah1029384756.github.io/AliShah1029384756/projects/schooliep.html) and [professional portfolio](https://alishah1029384756.github.io/AliShah1029384756/).
+
 ## Quick Links
 
 - **Source Code:** https://github.com/AliShah1029384756/SchoolIEP
