@@ -1,6 +1,6 @@
 # SchoolIEP
 
-> **Browser preview:** [SchoolIEP learning-goal preview](https://alishah1029384756.github.io/AliShah1029384756/demos/#iep) — standalone sample-data preview; not connected to the original backend.
+> **Browser preview:** [SchoolIEP learning-goal preview](https://alishah1029384756.github.io/AliShah1029384756/demos/schooliep/) — standalone interactive sample-data demo; not connected to the original backend.
 
 
 ### Individualized Education Plan Management Platform
