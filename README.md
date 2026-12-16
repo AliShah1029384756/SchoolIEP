@@ -1,5 +1,8 @@
 # SchoolIEP
 
+> **Browser preview:** [SchoolIEP learning-goal preview](https://alishah1029384756.github.io/AliShah1029384756/demos/#iep) — standalone sample-data preview; not connected to the original backend.
+
+
 ### Individualized Education Plan Management Platform
 
 SchoolIEP is a full-stack web application designed to organize **student records, individualized education plans (IEPs), goals, parent coordination, and progress reporting** in a structured school workflow.
