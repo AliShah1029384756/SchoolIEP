@@ -1,6 +1,6 @@
 # SchoolIEP
 
-> **Browser preview:** [SchoolIEP learning-goal preview](https://alishah1029384756.github.io/AliShah1029384756/demos/schooliep/) — standalone interactive sample-data demo; not connected to the original backend.
+> **Browser preview:** [SchoolIEP interactive demo](https://alishah1029384756.github.io/AliShah1029384756/demos/schooliep/) — standalone interactive sample-data demo; not connected to the original backend.
 
 
 ### Individualized Education Plan Management Platform
@@ -14,7 +14,7 @@ SchoolIEP is a full-stack web application designed to organize **student records
 ## Quick Links
 
 - **Source Code:** https://github.com/AliShah1029384756/SchoolIEP
-- **Live Demo:** No public deployment currently listed; run locally using the setup below.
+- **Interactive Demo:** https://alishah1029384756.github.io/AliShah1029384756/demos/schooliep/ — standalone fictional sample-data preview; original backend is not connected.
 - **Case Study:** https://alishah1029384756.github.io/AliShah1029384756/projects/schooliep.html
 
 ## Key Features
@@ -147,4 +147,4 @@ SchoolIEP is an academic/software engineering project. It should not be represen
 
 ## Project Status
 
-**Portfolio / academic project — source code available for review and local execution.**
+**Portfolio / academic project — source code and a standalone interactive sample-data demo are available.**
