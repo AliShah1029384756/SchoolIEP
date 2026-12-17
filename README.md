@@ -148,3 +148,8 @@ SchoolIEP is an academic/software engineering project. It should not be represen
 ## Project Status
 
 **Portfolio / academic project — source code and a standalone interactive sample-data demo are available.**
+
+## Portfolio Directory
+
+- **Projects and case studies:** https://alishah1029384756.github.io/AliShah1029384756/projects.html
+- **Interactive demos gallery:** https://alishah1029384756.github.io/AliShah1029384756/demos/
